@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ВЕСТНИК — новости Омска</title>
+<style>
+{{FONTS}}
+:root{
+  --bg:#282321;
+  --bg2:#2E2926;
+  --card:#332C29;
+  --card2:#3A322E;
+  --darkest:#211D1B;
+  --cream:#F2E9DC;
+  --cream2:#EDE3D2;
+  --red:#E01F26;
+  --red-btn:#C1272D;
+  --red-deep:#7E1D1D;
+  --ribbon:#C42127;
+  --green:#1E3A2F;
+  --pink:#E9C7C4;
+  --gold:#D9A441;
+  --ink:#F4EDE4;
+  --head:'Oswald',Arial,sans-serif;
+  --script:'Caveat',cursive;
+  --serif:'Playfair Display',Georgia,serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+section[id],footer[id]{scroll-margin-top:104px}
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  overflow-x:hidden;
+  line-height:1.55;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.container{width:min(1280px,92%);margin:0 auto}
+
+/* ============ SIDE GARLANDS (warm beige, minimalist) ============ */
+.side-garland{position:fixed;top:0;bottom:0;width:18px;z-index:45;pointer-events:none}
+.sg-left{left:10px}
+.sg-right{right:10px}
+.side-garland::before{
+  content:"";position:absolute;left:50%;top:0;bottom:0;width:1.5px;transform:translateX(-50%);
+  background:linear-gradient(180deg,rgba(237,219,195,.55),rgba(237,219,195,.14));
+}
+.side-garland .bulb{
+  position:absolute;left:50%;transform:translateX(-50%);
+  width:9px;height:9px;border-radius:50%;
+  animation:bulbGlow 3.4s ease-in-out infinite;
+}
+.side-garland .bulb::before{
+  content:"";position:absolute;top:-4px;left:50%;transform:translateX(-50%);
+  width:4px;height:4px;border-radius:1.5px;background:rgba(217,164,65,.55);
+}
+@keyframes bulbGlow{0%,100%{opacity:1}50%{opacity:.45}}
+@media(max-width:980px){.side-garland{display:none}}
+
+/* ============ HEADER ============ */
+.site-header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,box-shadow .3s}
+.site-header.scrolled{
+  background:rgba(33,29,27,.92);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  box-shadow:0 12px 32px rgba(0,0,0,.4);
+}
+.site-header.scrolled .header-inner{padding:16px 0}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:34px 0 10px;transition:padding .3s}
+.logo{display:flex;flex-direction:column;line-height:1}
+.logo .l1{
+  position:relative;font-family:var(--head);font-weight:700;font-size:1.55rem;
+  letter-spacing:.04em;color:var(--cream);text-transform:uppercase;
+}
+.logo .l1::before{
+  content:"";position:absolute;top:-11px;left:1px;width:42px;height:13px;
+  border:3px solid var(--red);border-color:var(--red) transparent transparent transparent;border-radius:50%;
+}
+.logo .l2{font-family:var(--head);font-weight:600;font-size:1.05rem;letter-spacing:.08em;color:var(--cream);text-transform:uppercase}
+.nav{display:flex;gap:36px;align-items:center}
+.nav a{
+  font-family:var(--head);font-weight:500;font-size:.86rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--cream);opacity:.9;transition:opacity .2s,color .2s;
+}
+.nav a:hover{opacity:1;color:var(--red)}
+.header-right{display:flex;gap:26px;align-items:center}
+.header-right a{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--head);font-weight:500;font-size:.8rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--cream);opacity:.9;transition:color .2s
+}
+.header-right a:hover{color:var(--red)}
+
+/* ============ HERO ============ */
+.hero{position:relative;padding:150px 0 140px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.1fr);gap:40px;align-items:center;position:relative;z-index:3}
+.hero-grid>div:first-child{position:relative;z-index:4}
+.hero h1{
+  font-family:var(--head);font-weight:600;text-transform:uppercase;
+  font-size:clamp(2.7rem,5.4vw,5.1rem);line-height:1.04;letter-spacing:.01em;color:var(--cream);
+}
+.hero h1 .red{color:var(--red)}
+.hero-sub{
+  margin-top:28px;font-family:var(--head);font-weight:400;
+  font-size:.95rem;letter-spacing:.22em;text-transform:uppercase;color:var(--cream);opacity:.72;line-height:1.7;
+}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:10px;margin-top:36px;
+  border:1px solid rgba(244,237,228,.45);border-radius:999px;padding:15px 30px;
+  font-size:.95rem;color:var(--cream);transition:all .25s;background:transparent;
+}
+.btn-ghost:hover{background:var(--red-btn);border-color:var(--red-btn);color:#fff}
+.hero-art{position:relative;min-height:500px;z-index:3}
+.hero-art img{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:165%;max-width:none;filter:drop-shadow(0 24px 30px rgba(0,0,0,.28));
+}
+.star{position:absolute;color:var(--gold);font-size:.85rem;opacity:.9;animation:starTw 2.6s ease-in-out infinite;z-index:4}
+@keyframes starTw{0%,100%{opacity:.9;transform:scale(1)}50%{opacity:.35;transform:scale(.75)}}
+.star-1{left:46%;top:16%;animation-delay:.2s}
+.star-2{right:38%;top:6%;animation-delay:.9s}
+.star-3{left:52%;bottom:24%;animation-delay:1.5s}
+.star-4{right:4%;bottom:30%;animation-delay:.6s}
+.star-5{left:3%;top:44%;animation-delay:1.9s}
+
+/* ============ MARQUEE ============ */
+.marquee{background:var(--red-deep);padding:15px 0;overflow:hidden;position:relative;z-index:4}
+.marquee-track{display:flex;width:max-content;animation:mar 32s linear infinite}
+.marquee-part{display:flex;align-items:center}
+.marquee span{
+  font-family:var(--head);font-weight:500;font-size:.95rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--cream);padding:0 24px;white-space:nowrap;
+}
+.marquee b{color:var(--gold);font-weight:400;font-size:.8rem}
+@keyframes mar{to{transform:translateX(-50%)}}
+
+/* ============ CATEGORIES ============ */
+.cats{padding:104px 0 84px}
+.cats-grid{display:grid;grid-template-columns:290px 1fr;gap:44px;align-items:center}
+.cats h2{
+  font-family:var(--head);font-weight:600;text-transform:uppercase;
+  font-size:clamp(2.1rem,3.4vw,3.1rem);line-height:1.06;color:var(--cream);
+}
+.cats-arrows{display:flex;gap:16px;margin-top:44px}
+.cats-arrows button{
+  width:58px;height:58px;border-radius:50%;font-size:1.3rem;transition:all .2s;
+  display:flex;align-items:center;justify-content:center;
+}
+.cats-arrows .prev{border:1px solid rgba(242,233,220,.5);color:var(--cream);background:transparent}
+.cats-arrows .prev:hover{background:rgba(242,233,220,.1)}
+.cats-arrows .next{background:var(--red);color:#fff;border:1px solid var(--red)}
+.cats-arrows .next:hover{background:var(--red-btn);border-color:var(--red-btn)}
+.cats-track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px;scrollbar-width:none}
+.cats-track::-webkit-scrollbar{display:none}
+.cat-card{
+  flex:0 0 190px;height:272px;border-radius:16px;padding:18px 16px;scroll-snap-align:start;
+  position:relative;display:flex;flex-direction:column;overflow:hidden;transition:transform .25s;
+  background:var(--card);color:var(--cream);isolation:isolate;
+}
+.cat-card:hover{transform:translateY(-6px)}
+.cat-card img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  border-radius:0;transform:none;z-index:0;transition:transform .4s;
+}
+.cat-card::after{
+  content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(25,20,18,.18) 0%,rgba(25,20,18,.38) 42%,rgba(25,20,18,.82) 100%);
+}
+.cat-card:hover img{transform:scale(1.06)}
+.cat-card h3{position:relative;z-index:2;font-family:var(--head);font-weight:600;font-size:1.08rem;letter-spacing:.03em;text-transform:uppercase;line-height:1.15}
+.cat-card .go{position:absolute;left:16px;bottom:14px;z-index:2;font-size:.8rem;opacity:.9}
+.cat-red{background:#C1272D}.cat-cream{background:var(--cream2)}.cat-green{background:var(--green)}.cat-pink{background:var(--pink)}.cat-dark{background:var(--card)}
+
+/* ============ ГЛАВНЫЕ НОВОСТИ — REFERENCE LAYOUT ============ */
+.bento-sec{padding:36px 0 104px;position:relative;overflow:hidden}
+.ref-stage{position:relative;width:100%;height:clamp(620px,55vw,740px);overflow:hidden}
+.ref-stage::before{
+  content:"";position:absolute;inset:0;z-index:6;pointer-events:none;
+  border:1px solid rgba(242,233,220,.42);border-radius:14px;
+}
+.ref-columns{position:absolute;left:1.7%;right:-4%;top:12px;bottom:12px;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;z-index:0}
+.ref-column{position:relative;border:1px solid rgba(242,233,220,.42);border-radius:42px}
+.ref-column i{position:absolute;width:16px;height:16px;border:2px solid rgba(255,255,255,.72);pointer-events:none}
+.ref-column i.tl{top:-2px;left:-2px;border-right:0;border-bottom:0;border-radius:12px 0 0 0}
+.ref-column i.tr{top:-2px;right:-2px;border-left:0;border-bottom:0;border-radius:0 12px 0 0}
+.ref-column i.bl{bottom:-2px;left:-2px;border-right:0;border-top:0;border-radius:0 0 0 12px}
+.ref-column i.br{bottom:-2px;right:-2px;border-left:0;border-top:0;border-radius:0 0 12px 0}
+.ref-title{position:absolute;left:5%;right:2%;top:10.5%;z-index:5;text-align:center;color:var(--cream);pointer-events:none}
+.ref-title .line-one{display:block;font-family:var(--head);font-weight:500;font-size:clamp(2.2rem,5.2vw,4.6rem);line-height:1;text-transform:uppercase;letter-spacing:.01em}
+.ref-title .line-two{display:flex;align-items:baseline;justify-content:center;gap:.18em;margin-top:-.08em;white-space:nowrap}
+.ref-title .script{font-family:var(--script);font-weight:600;font-size:1.25em;line-height:.8;color:var(--cream)}
+.ref-title .sans{font-family:var(--head);font-weight:500;font-size:1em;line-height:1;text-transform:uppercase}
+.ref-card{position:absolute;z-index:3;display:flex;flex-direction:column;justify-content:center;text-align:center;color:var(--cream);transition:transform .25s;overflow:hidden}
+.ref-card:hover{transform:translateY(-4px)}
+.ref-card .num{font-family:var(--serif);font-size:1.55rem;line-height:1;margin-bottom:18px}
+.ref-card h3{font-family:var(--head);font-weight:500;text-transform:uppercase;font-size:clamp(.86rem,1.15vw,.98rem);line-height:1.2;letter-spacing:.01em}
+.ref-card p{margin-top:12px;font-size:clamp(.74rem,.95vw,.84rem);line-height:1.35;opacity:.86}
+.ref-b1{left:1.7%;top:28.9%;width:19.9%;height:43.4%;background:#F04B23;border-radius:0 0 42px 0;padding:34px;text-align:left}
+.ref-b1 .num{text-align:center}
+.ref-b1 h3{font-size:clamp(.9rem,1.25vw,1.08rem)}
+.ref-b2{left:23.4%;top:48.7%;width:19.9%;height:42.9%;border-radius:18px;padding:28px;background:#4A2A1D}
+.ref-b2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.ref-b2::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(35,20,14,.18),rgba(35,20,14,.58))}
+.ref-b2>.num,.ref-b2>h3,.ref-b2>p{position:relative;z-index:2}
+.ref-b3{left:45%;top:28.9%;width:19.9%;height:43.4%;background:rgba(51,44,41,.94);border-radius:18px;padding:34px;box-shadow:0 -12px 24px rgba(51,44,41,.22)}
+.ref-b4{left:67.4%;top:48.7%;width:19.9%;height:42.9%;background:#F04B23;border-radius:42px 0 0 42px;padding:34px}
+.ref-side{position:absolute;left:88%;top:32.8%;width:22%;height:33%;z-index:2;border-radius:20px;overflow:hidden}
+.ref-side img{width:100%;height:100%;object-fit:cover}
+
+/* ============ POPULAR ============ */
+.popular{padding:96px 0 90px}
+.pop-head{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:38px}
+.pop-head h2{
+  font-family:var(--head);font-weight:600;text-transform:uppercase;
+  font-size:clamp(2.1rem,3.8vw,3.3rem);line-height:1.05;color:var(--cream);
+}
+.pop-head span{font-family:var(--head);font-weight:500;text-transform:uppercase;font-size:clamp(1.3rem,2.2vw,2rem);color:var(--red)}
+.pop-item{
+  display:grid;grid-template-columns:92px 1fr 200px 58px;align-items:center;gap:22px;
+  padding:24px 6px;border-top:1px solid rgba(242,233,220,.16);transition:background .2s,padding .2s;
+}
+.pop-item:last-child{border-bottom:1px solid rgba(242,233,220,.16)}
+.pop-item:hover{background:rgba(242,233,220,.04);padding-left:16px}
+.pop-num{font-family:var(--serif);font-size:2.1rem;line-height:1;color:var(--gold)}
+.pop-item h3{font-family:var(--head);font-weight:500;text-transform:uppercase;font-size:clamp(1.02rem,1.6vw,1.38rem);line-height:1.2;color:var(--cream)}
+.pop-item p{font-size:.85rem;opacity:.55}
+.pop-go{
+  width:52px;height:52px;border:1px solid rgba(242,233,220,.4);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:1.15rem;transition:all .2s;justify-self:end
+}
+.pop-item:hover .pop-go{background:var(--red);border-color:var(--red);color:#fff}
+
+/* ============ SUBSCRIBE / FORM ============ */
+.subscribe{padding:96px 0 110px;position:relative;overflow:hidden}
+.sub-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center;position:relative;z-index:2}
+.sub-title{
+  font-family:var(--head);font-weight:600;text-transform:uppercase;
+  font-size:clamp(2.2rem,4vw,3.6rem);line-height:1.06;color:var(--cream);
+}
+.sub-title .red{color:var(--red)}
+.sub-text{margin-top:22px;font-size:1rem;opacity:.75;max-width:460px}
+.sub-note{
+  margin-top:28px;display:inline-flex;align-items:center;gap:12px;
+  border:1px solid rgba(217,164,65,.5);color:var(--gold);border-radius:999px;padding:12px 20px;
+  font-size:.86rem;
+}
+.form-card{
+  background:var(--card);border:1px solid rgba(242,233,220,.1);border-radius:20px;
+  padding:36px 34px;box-shadow:0 30px 70px rgba(0,0,0,.35);
+}
+.form-card h3{font-family:var(--head);font-weight:600;text-transform:uppercase;font-size:1.3rem;letter-spacing:.03em;margin-bottom:24px;color:var(--cream)}
+.field{margin-bottom:18px}
+.field label{display:block;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;opacity:.55;margin-bottom:8px}
+.field input,.field select{
+  width:100%;padding:14px 16px;border-radius:10px;border:1px solid rgba(242,233,220,.22);
+  background:var(--bg);font-size:.98rem;color:var(--ink);font-family:inherit
+}
+.field input::placeholder{color:rgba(244,237,228,.35)}
+.field input:focus,.field select:focus{outline:none;border-color:var(--red)}
+.check{display:flex;align-items:flex-start;gap:12px;font-size:.84rem;opacity:.75;margin:6px 0 22px}
+.check input{margin-top:3px;accent-color:var(--red);width:16px;height:16px}
+.btn-red{
+  width:100%;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  background:var(--red-btn);color:#fff;border-radius:999px;padding:16px 26px;
+  font-family:var(--head);font-weight:500;font-size:1rem;letter-spacing:.06em;text-transform:uppercase;
+  transition:background .2s,transform .2s;
+}
+.btn-red:hover{background:var(--red);transform:translateY(-2px)}
+.form-error{color:#F29294;font-size:.85rem;font-weight:700;margin-top:14px;display:none}
+.form-ok{display:none;margin-top:18px;background:rgba(13,163,94,.14);border:1px solid #0DA35E;border-radius:10px;padding:16px 18px;font-size:.9rem}
+.form-ok a{color:var(--gold);font-weight:700;text-decoration:underline}
+
+/* ============ FOOTER ============ */
+footer{background:var(--darkest);padding:84px 0 32px;position:relative}
+.f-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.15fr;gap:40px}
+.f-logo{display:flex;flex-direction:column;line-height:1;margin-bottom:20px;width:max-content}
+.f-logo .l1{
+  position:relative;font-family:var(--head);font-weight:700;font-size:1.5rem;
+  letter-spacing:.04em;color:var(--cream);text-transform:uppercase;
+}
+.f-logo .l1::before{
+  content:"";position:absolute;top:-10px;left:1px;width:40px;height:12px;
+  border:3px solid var(--red);border-color:var(--red) transparent transparent transparent;border-radius:50%;
+}
+.f-logo .l2{font-family:var(--head);font-weight:600;font-size:1rem;letter-spacing:.08em;color:var(--cream);text-transform:uppercase}
+.f-about{opacity:.65;font-size:.95rem;max-width:300px}
+footer h4{font-family:var(--head);font-weight:500;font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:20px;color:var(--cream);opacity:.6}
+footer ul{list-style:none}
+footer li{margin-bottom:12px;opacity:.78;font-size:.95rem}
+footer a:hover{color:var(--red)}
+.f-year{margin-top:24px;font-family:var(--serif);font-size:2.3rem;color:var(--cream)}
+.f-year span{color:var(--red)}
+.f-bottom{
+  margin-top:54px;padding-top:24px;border-top:1px solid rgba(242,233,220,.14);
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.82rem;opacity:.55
+}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:1100px){
+  .ref-stage{height:auto;min-height:0;aspect-ratio:auto;display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:20px;overflow:visible}
+  .ref-stage::before,.ref-columns,.ref-side{display:none}
+  .ref-title{position:relative;inset:auto;grid-column:1/-1;margin:20px 0 28px}
+  .ref-title .line-two{white-space:normal;flex-wrap:wrap}
+  .ref-card{position:relative;inset:auto;width:auto;height:290px;border-radius:18px;padding:26px}
+  .ref-b1{grid-column:1/-1;height:250px;border-radius:18px}
+  .ref-b2,.ref-b3,.ref-b4{height:290px}
+}
+@media(max-width:980px){
+  .hero-grid{grid-template-columns:1fr;gap:20px}
+  .hero-art{min-height:360px;margin-top:10px}
+  .hero-art img{width:130%}
+  .nav{display:none}
+  .cats-grid{grid-template-columns:1fr;gap:26px}
+  .cats-arrows{margin-top:6px}
+  .sub-grid{grid-template-columns:1fr;gap:40px}
+  .f-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .hero{padding:130px 0 100px}
+  .hero-art{min-height:280px}
+  .hero-art img{width:150%}
+  .ref-stage{grid-template-columns:1fr;padding:12px}
+  .ref-title{grid-column:auto}
+  .ref-title .line-one{font-size:2.2rem}
+  .ref-title .line-two{flex-direction:column;gap:0}
+  .ref-title .script{font-size:1.1em}
+  .ref-card{height:260px}
+  .ref-b1{grid-column:auto;height:240px}
+  .pop-item{grid-template-columns:56px 1fr 52px;gap:14px}
+  .pop-item p{display:none}
+  .f-grid{grid-template-columns:1fr}
+  .header-right{gap:14px}
+}
+</style>
+</head>
+<body>
+
+<div class="side-garland sg-left" id="sgLeft"></div>
+<div class="side-garland sg-right" id="sgRight"></div>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#">
+      <span class="l1">Вестник</span>
+      <span class="l2">Новости Омска</span>
+    </a>
+    <nav class="nav">
+      <a href="#main">Главное</a>
+      <a href="#feed">Лента</a>
+      <a href="#popular">Популярное</a>
+      <a href="#subscribe">Подписка</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="header-right">
+      <a href="https://gorod55.ru/" target="_blank" rel="noopener">Источник ↗</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <h1>Новости,<br>от которых<br>говорят <span class="red">ВАУ</span></h1>
+      <div class="hero-sub">Читайте главное.<br>Остальное мы уже отобрали.</div>
+      <a class="btn-ghost" href="https://gorod55.ru/" target="_blank" rel="noopener">Смотреть новости ↗</a>
+    </div>
+    <div class="hero-art">
+      <img src="{{IMG_HERO}}" alt="Подарок с длинной красной лентой">
+    </div>
+  </div>
+  <span class="star star-1">✦</span>
+  <span class="star star-2">✦</span>
+  <span class="star star-3">✦</span>
+  <span class="star star-4">✦</span>
+  <span class="star star-5">✦</span>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee">
+  <div class="marquee-track">
+    <div class="marquee-part">
+      <span>Новости Омска</span><b>✦</b><span>События</span><b>✦</b><span>Афиша</span><b>✦</b><span>Общество</span><b>✦</b><span>Культура</span><b>✦</b><span>Спорт</span><b>✦</b><span>Город 55</span><b>✦</b>
+    </div>
+    <div class="marquee-part">
+      <span>Новости Омска</span><b>✦</b><span>События</span><b>✦</b><span>Афиша</span><b>✦</b><span>Общество</span><b>✦</b><span>Культура</span><b>✦</b><span>Спорт</span><b>✦</b><span>Город 55</span><b>✦</b>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ЛЕНТА ПО ТЕМАМ ============ -->
+<section class="cats" id="feed">
+  <div class="container cats-grid">
+    <div>
+      <h2>Что<br>читаете<br>сегодня?</h2>
+      <div class="cats-arrows">
+        <button class="prev" id="catPrev" aria-label="Назад">←</button>
+        <button class="next" id="catNext" aria-label="Вперёд">→</button>
+      </div>
+    </div>
+    <div class="cats-track" id="catsTrack">
+      <a class="cat-card cat-red" href="https://gorod55.ru/news" target="_blank" rel="noopener">
+        <h3>События</h3>
+        <img src="{{IMG_C1}}" alt="События">
+        <span class="go">Читать новости ↗</span>
+      </a>
+      <a class="cat-card cat-cream" href="https://gorod55.ru/news" target="_blank" rel="noopener">
+        <h3>Афиша</h3>
+        <img src="{{IMG_C2}}" alt="Афиша">
+        <span class="go">Читать новости ↗</span>
+      </a>
+      <a class="cat-card cat-green" href="https://gorod55.ru/news" target="_blank" rel="noopener">
+        <h3>Общество</h3>
+        <img src="{{IMG_C3}}" alt="Общество">
+        <span class="go">Читать новости ↗</span>
+      </a>
+      <a class="cat-card cat-pink" href="https://gorod55.ru/news" target="_blank" rel="noopener">
+        <h3>Город</h3>
+        <img src="{{IMG_C4}}" alt="Город">
+        <span class="go">Читать новости ↗</span>
+      </a>
+      <a class="cat-card cat-cream" href="https://gorod55.ru/news" target="_blank" rel="noopener">
+        <h3>Культура</h3>
+        <img src="{{IMG_C5}}" alt="Культура">
+        <span class="go">Читать новости ↗</span>
+      </a>
+      <a class="cat-card cat-dark" href="https://gorod55.ru/" target="_blank" rel="noopener">
+        <h3>Для всех</h3>
+        <img src="{{IMG_C6}}" alt="Все новости">
+        <span class="go">Читать новости ↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ГЛАВНЫЕ НОВОСТИ (BENTO) ============ -->
+<section class="bento-sec" id="main">
+  <div class="container ref-stage">
+    <div class="ref-columns"><div class="ref-column"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div><div class="ref-column"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div><div class="ref-column"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div><div class="ref-column"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div><div class="ref-column"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div></div>
+    <h2 class="ref-title">
+      <span class="line-one">Главные новости Омска</span>
+      <span class="line-two"><span class="script">меняют</span><span class="sans">жизнь города</span></span>
+    </h2>
+    <a class="ref-card ref-b1" href="https://gorod55.ru/news/2026-12-17/vy-vse-menya-horosho-znaete-novym-merom-omska-stal-evgeniy-fomin-5760229" target="_blank" rel="noopener">
+      <div class="num">01</div>
+      <h3>Новый мэр Омска</h3>
+      <p>Евгений Фомин стал главой города.<br>Инаугурация состоится 18 декабря.</p>
+    </a>
+    <a class="ref-card ref-b2" href="https://gorod55.ru/news/2026-12-17/v-omske-perenesli-datu-otkrytiya-glavnoy-gorodskoy-elki-5760716" target="_blank" rel="noopener">
+      <img src="{{IMG_TREE}}" alt="Главная ёлка Омска">
+      <div class="num">02</div>
+      <h3>Перенесли открытие главной ёлки</h3>
+      <p>Дата открытия главной городской ёлки изменилась.<br>Подробности на «Город 55».</p>
+    </a>
+    <a class="ref-card ref-b3" href="https://gorod55.ru/news/2026-12-17/schelkunchik-hokkey-i-prednovogodnie-kontserty-kuda-shodit-v-omske-19-i-20-dekabrya-5760970" target="_blank" rel="noopener">
+      <div class="num">03</div>
+      <h3>Афиша выходных</h3>
+      <p>«Щелкунчик», хоккей и концерты.<br>19 и 20 декабря в Омске.</p>
+    </a>
+    <a class="ref-card ref-b4" href="https://gorod55.ru/news/2026-12-17/v-omskoy-oblasti-ne-stali-zapreschat-zapusk-salyutov-v-novogodnyuyu-noch-5761218" target="_blank" rel="noopener">
+      <div class="num">04</div>
+      <h3>Салюты в новогоднюю ночь</h3>
+      <p>Запуск салютов не запретили.<br>Подробности на «Город 55».</p>
+    </a>
+    <div class="ref-side"><img src="{{IMG_GIFT}}" alt="Новогодний подарок"></div>
+  </div>
+</section>
+
+<!-- ============ ПОПУЛЯРНОЕ ============ -->
+<section class="popular" id="popular">
+  <div class="container">
+    <div class="pop-head">
+      <h2>Популярное</h2><span>за неделю</span>
+    </div>
+    <div class="pop-list">
+      <a class="pop-item" href="https://gorod55.ru/news/2026-12-17/dietolog-polyakov-skazal-skolko-mandarinov-mozhno-s-est-v-den-5760941" target="_blank" rel="noopener">
+        <span class="pop-num">01</span>
+        <h3>Диетолог Поляков сказал, сколько мандаринов можно съесть в день</h3>
+        <p>31 700 просмотров · Город 55</p>
+        <span class="pop-go">↗</span>
+      </a>
+      <a class="pop-item" href="https://gorod55.ru/news/2026-12-17/v-mvd-perechislili-trevozhnye-voprosy-i-frazy-vydayuschie-telefonnyh-moshennikov-5758073" target="_blank" rel="noopener">
+        <span class="pop-num">02</span>
+        <h3>В МВД перечислили тревожные фразы телефонных мошенников</h3>
+        <p>27 400 просмотров · Город 55</p>
+        <span class="pop-go">↗</span>
+      </a>
+      <a class="pop-item" href="https://gorod55.ru/news/2026-12-17/na-zarplaty-vracham-v-omskoy-oblasti-vydelili-dopolnitelnye-85-mln-rubley-5761180" target="_blank" rel="noopener">
+        <span class="pop-num">03</span>
+        <h3>На зарплаты врачам в Омской области выделили 85 млн рублей</h3>
+        <p>21 900 просмотров · Город 55</p>
+        <span class="pop-go">↗</span>
+      </a>
+      <a class="pop-item" href="https://gorod55.ru/news/2026-12-17/kazhdyy-god-odno-i-tozhe-kvartiry-omichey-v-neftyanikah-zamorozili-do-9-gradusov-5761069" target="_blank" rel="noopener">
+        <span class="pop-num">04</span>
+        <h3>Квартиры омичей в Нефтяниках «заморозили» до +9 градусов</h3>
+        <p>18 600 просмотров · Город 55</p>
+        <span class="pop-go">↗</span>
+      </a>
+      <a class="pop-item" href="https://gorod55.ru/news/2026-12-17/uchastok-na-levoberezhie-omska-otdayut-pod-detskiy-sad-dlya-stroyki-uzhe-ischut-investora-5760638" target="_blank" rel="noopener">
+        <span class="pop-num">05</span>
+        <h3>Участок на Левобережье отдают под детский сад</h3>
+        <p>15 200 просмотров · Город 55</p>
+        <span class="pop-go">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ПОДПИСКА / ФОРМА ============ -->
+<section class="subscribe" id="subscribe">
+  <div class="container sub-grid">
+    <div>
+      <h2 class="sub-title">Узнавайте главное <span class="red">первыми</span></h2>
+      <p class="sub-text">Оставьте почту — и мы направим вас прямо к проверенному первоисточнику новости, а также пришлём утреннюю рассылку с главным за сутки.</p>
+      <div class="sub-note">✦ Каждая ссылка ведёт к оригинальной публикации — «Город 55»</div>
+    </div>
+    <form class="form-card" id="sourceForm" action="https://gorod55.ru/" method="get" target="_blank" novalidate>
+      <h3>Форма перехода к первоисточнику</h3>
+      <div class="field">
+        <label for="fname">Имя</label>
+        <input id="fname" name="name" type="text" placeholder="Как к вам обращаться" required>
+      </div>
+      <div class="field">
+        <label for="femail">E-mail</label>
+        <input id="femail" name="email" type="email" placeholder="you@example.com" required>
+      </div>
+      <div class="field">
+        <label for="ftopic">Тема, интересующая вас</label>
+        <select id="ftopic" name="topic">
+          <option>События и афиша</option>
+          <option>Погода на праздники</option>
+          <option>Общество и город</option>
+          <option>Культура и спорт</option>
+        </select>
+      </div>
+      <label class="check">
+        <input type="checkbox" id="fagree" required>
+        <span>Согласен на обработку данных и переход к первоисточнику публикации</span>
+      </label>
+      <button class="btn-red" type="submit">Перейти к первоисточнику ↗</button>
+      <div class="form-error" id="formError">Заполните имя, корректный e-mail и отметьте согласие.</div>
+      <div class="form-ok" id="formOk">
+        Готово! Мы открыли первоисточник в новой вкладке. Если вкладка не открылась — <a href="https://gorod55.ru/" target="_blank" rel="noopener">нажмите сюда</a>.
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer id="contacts">
+  <div class="container">
+    <div class="f-grid">
+      <div>
+        <div class="f-logo">
+          <span class="l1">Вестник</span>
+          <span class="l2">Новости Омска</span>
+        </div>
+        <p class="f-about">Новогодний новостной портал: главные события Омска и праздника, проверенные первоисточники и хорошее настроение.</p>
+        <div class="f-year">20<span>{</span> —— <span>}</span>27</div>
+      </div>
+      <div>
+        <h4>Разделы</h4>
+        <ul>
+          <li><a href="#main">Главные новости</a></li>
+          <li><a href="#feed">Лента по темам</a></li>
+          <li><a href="#popular">Популярное</a></li>
+          <li><a href="#subscribe">Подписка</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Редакция</h4>
+        <ul>
+          <li><a href="https://gorod55.ru/" target="_blank" rel="noopener">Первоисточники</a></li>
+          <li><a href="https://gorod55.ru/news" target="_blank" rel="noopener">Все новости</a></li>
+          <li><a href="#subscribe">Рассылка</a></li>
+          <li><a href="#contacts">Реклама</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Контакты</h4>
+        <ul>
+          <li>Омск, ул. Северная, 27, кв. 69</li>
+          <li>+7 (3812) 00-00-00</li>
+          <li>redakciya@vestnik.example</li>
+          <li>Пн–Пт, 10:00–19:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© 2026 ВЕСТНИК. Новости Омска.</span>
+      <span>Все материалы ведут на первоисточник — gorod55.ru</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ================= SIDE GARLANDS (warm beige bulbs) ================= */
+(function(){
+  const colors=['#F5EBDD','#EDDBC3','#E8D5B8','#D9A441'];
+  const sides=[document.getElementById('sgLeft'),document.getElementById('sgRight')];
+  sides.forEach((g,si)=>{
+    if(!g) return;
+    const n=Math.max(10,Math.round(window.innerHeight/72));
+    for(let i=0;i<n;i++){
+      const b=document.createElement('span');
+      b.className='bulb';
+      b.style.top=((i+.5)/n*100)+'%';
+      const c=colors[(i+si)%colors.length];
+      b.style.background=c;
+      b.style.boxShadow='0 0 10px 2px '+c+'88';
+      b.style.animationDelay=((i*0.37+si*0.9)%3.4)+'s';
+      g.appendChild(b);
+    }
+  });
+})();
+
+/* ================= STICKY HEADER ================= */
+(function(){
+  const h=document.querySelector('.site-header');
+  let ticking=false;
+  function upd(){ h.classList.toggle('scrolled', window.scrollY>40); ticking=false; }
+  window.addEventListener('scroll',()=>{ if(!ticking){ ticking=true; requestAnimationFrame(upd); } },{passive:true});
+  upd();
+})();
+
+/* ================= CATEGORY CAROUSEL ================= */
+(function(){
+  const track=document.getElementById('catsTrack');
+  const w=()=> (track.querySelector('.cat-card')?.offsetWidth||190)+18;
+  document.getElementById('catPrev').addEventListener('click',()=>track.scrollBy({left:-w()*2,behavior:'smooth'}));
+  document.getElementById('catNext').addEventListener('click',()=>track.scrollBy({left:w()*2,behavior:'smooth'}));
+})();
+
+/* ================= FORM → SOURCE ================= */
+(function(){
+  const form=document.getElementById('sourceForm');
+  const err=document.getElementById('formError');
+  const ok=document.getElementById('formOk');
+  const source='https://gorod55.ru/';
+  form.addEventListener('submit',e=>{
+    const name=document.getElementById('fname').value.trim();
+    const email=document.getElementById('femail').value.trim();
+    const agree=document.getElementById('fagree').checked;
+    const valid=name.length>0 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && agree;
+    if(!valid){
+      e.preventDefault();
+      err.style.display='block';
+      ok.style.display='none';
+      return;
+    }
+    e.preventDefault();
+    err.style.display='none';
+    ok.style.display='block';
+    const win=window.open(source,'_blank','noopener');
+    if(!win){ window.location.href=source; }
+    form.reset();
+  });
+})();
+</script>
+</body>
+</html>
